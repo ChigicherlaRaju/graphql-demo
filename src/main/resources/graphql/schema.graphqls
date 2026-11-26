@@ -11,6 +11,14 @@ type Rating {
   star: String
 }
 
+enum RatingInput {
+  FIVE_STARS
+  FOUR_STARS
+  THREE_STARS
+  TWO_STARS
+  ONE_STAR
+}
+
 type Author {
   id: ID!
   firstName: String
@@ -18,8 +26,26 @@ type Author {
   books: [Book]
 }
 
+input BookInput {
+  title: String!
+  pages: Int!
+  rating: RatingInput!
+  authorId: ID!
+}
+
 type Query {
   allBooks: [Book]
+  books(first: Int, after: String, last: Int, before: String): BookConnection
   findOne(id: ID!): Book
   allAuthors: [Author]
+}
+
+type Mutation {
+  createBook(input: BookInput!): Book
+  updateBook(id: ID!, title: String, pages: Int, rating: RatingInput): Book
+  deleteBook(id: ID!): Boolean
+}
+
+type Subscription {
+  bookCreated: Book
 }

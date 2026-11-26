@@ -1,6 +1,6 @@
 # <center> graphql-demo </center>
 
-Spring boot GraphQL Demo Application
+Spring Boot GraphQL Demo Application
 
 #### Below are the details used for the application:
 

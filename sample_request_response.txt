@@ -25,3 +25,72 @@ query {
     }
   }
 }
+
+# Get all info
+query {
+  allBooks {
+    id
+    title
+    pages
+    rating {
+      rating
+      star
+    }
+    author {
+      firstName
+      lastName
+    }
+  }
+  allAuthors {
+    firstName
+    lastName
+    books {
+      title
+    }
+  }
+}
+
+# Create Book
+mutation {
+  createBook(
+    title: "Cloud Native Java"
+    pages: 644
+    rating: FIVE_STARS
+    authorId: 1
+  ) {
+    id
+    title
+    rating {
+      rating
+      star
+    }
+    author {
+      firstName
+      lastName
+    }
+  }
+}
+
+# Update Book
+mutation {
+  updateBook(id: 4, pages: 650, rating: FOUR_STARS) {
+    id
+    title
+    pages
+    rating {
+      star
+    }
+  }
+}
+
+# Delete Book
+mutation {
+  deleteBook(id: 4)
+}
+
+# Get Single Book
+query {
+  findOne(id: 999) {
+    title
+  }
+}
